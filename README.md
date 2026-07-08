@@ -2,385 +2,179 @@
 
 
 
-This project combines retail sales prediction using machine learning with web analytics insights from the Google Analytics Demo E‑commerce dataset. The goal is to analyse product‑level and store‑level sales patterns, evaluate customer behaviour online, and produce business recommendations that support data‑driven decision‑making.
+Retail Sales & Web Analytics Analysis
+A combined machine learning + web analytics project delivering actionable business insights.
 
 
 
-The work includes:
+Table of Contents
+Data Cleaning & Preparation
 
+Exploratory Data Analysis
 
+Regression Models
 
-Data quality assessment
+Statistical Significance Testing
 
+Web Analytics Insights
 
+Comparative Analysis
 
-Exploratory data analysis (EDA)
+Deliverables
 
+Business Impact
 
+Tools & Technologies
 
-Regression model development
+Author
 
-
-
-Statistical significance testing
-
-
-
-Web analytics interpretation
-
-
-
-A full analytical report (3,000–4,000 words)
-
-
-
-**Project Structure**
-
-
-
-retail-sales-and-web-analytics-analysis/
-
-│
-
-├── data/
-
-│   ├── training\_dataset.csv
-
-│   ├── test\_dataset.csv
-
-│   └── web\_analytics\_data.csv
-
-│
-
-├── notebooks/
-
-│   ├── retail\_sales\_EDA.ipynb
-
-│   ├── regression\_models.ipynb
-
-│   └── web\_analytics\_analysis.ipynb
-
-│
-
-├── visuals/
-
-│   ├── univariate\_plots/
-
-│   ├── bivariate\_plots/
-
-│   ├── multivariate\_plots/
-
-│   ├── GA4\_charts/
-
-│   └── correlation\_matrix.png
-
-│
-
-├── report/
-
-│   ├── Retail\_Analysis\_Report.pdf
-
-│   └── Executive\_Summary.docx
-
-│
-
-└── README.md
-
-
-
-**Data Cleaning \& Preprocessing**
-
-
+<h2 id="data-cleaning-preparation">🧹 Data Cleaning & Preparation</h2>
 
 Missing Values
 
-Visibility → replaced using category‑wise median
+Visibility → category‑wise median
 
+Weight → median
 
-
-Weight → replaced using median
-
-
-
-Size → replaced using mode  
-
-(“Visibility had 526 missing values replaced using category-wise median” — from the report.)
-
-
+Size → mode
 
 Duplicate Removal
 
-One duplicate row was identified and removed.
-
-
+One duplicate row removed
 
 Categorical Corrections
 
-Inconsistent labels such as LF → Low Fat and Reg → Regular were merged to maintain category integrity.
+LF → Low Fat
 
-
+Reg → Regular
 
 Outlier Handling
 
-Price, Visibility, and Sales contained extreme right‑skewed outliers; these were analysed and treated appropriately.
+Price, Visibility, Sales had extreme right‑skewed outliers
 
+Encoding & Scaling
 
+One‑hot encoding
 
-Encoding \& Scaling
+StandardScaler applied to numerical features
 
-One‑hot encoding for categorical variables
-
-
-
-StandardScaler applied to numerical features (trained only on training data to avoid leakage)
-
-
-
-**Exploratory Data Analysis (EDA)**
-
-
+<h2 id="exploratory-data-analysis-eda">🔍 Exploratory Data Analysis (EDA)</h2>
 
 Univariate Insights
+Sales, Price, Visibility → right‑skewed
 
+Low Fat products dominate
 
-
-Sales, Price, and Visibility are highly right‑skewed.
-
-
-
-Low Fat products dominate the dataset.
-
-
-
-Most stores are Medium sized.
-
-
+Most stores are Medium sized
 
 Bivariate Insights
+Low Fat items sell more
 
+Category strongly influences sales
 
+Price has weak positive relationship
 
-Sales vs Fat: Low Fat items sell more.
-
-
-
-Sales vs Category: Clear variation across 16 product categories.
-
-
-
-Sales vs Price: Weak positive relationship.
-
-
-
-Sales vs Visibility: No meaningful correlation.
-
-
+Visibility has no meaningful correlation
 
 Multivariate Insights
+Weak relationships among numerical variables
 
+Price has strongest correlation with Sales (0.17)
 
+Supermarket Type 3 stores perform best
 
-Pairplots show weak relationships among numerical variables.
+<h2 id="regression-models">🤖 Regression Models</h2>
 
+| No | Model               | MAE       | MSE       | RMSE  | R²   |
+|----|---------------------|-----------|-----------|-------|------|
+| 1  | Linear Regression   | 814.7922  | 1124457   | 1060  | 0.58 |
+| 2  | Ridge Regression    | 814.7892  | 1124459   | 1060  | 0.58 |
+| 3  | Lasso Regression    | 814.6024  | 1124205   | 1060  | 0.58 |
+| 4  | Decision Tree       | 1034.946  | 2145619   | 1465  | 0.20 |
+| 5  | Random Forest       | 763.419   | 1124745   | 1061  | 0.58 |
+| 6  | Gradient Boosting   | 743.3383  | 1025696   | 1013  | 0.62 |
+| 7  | XGBoost             | 796.2774  | 1222839   | 1106  | 0.55 |
+| 8  | KNN Regressor       | 1011.568  | 1748886   | 1322  | 0.35 |
 
+Best Model: Gradient Boosting Regressor
 
-Correlation matrix confirms Price has the strongest (but still weak) correlation with Sales (0.17).
+<h2 id="statistical-significance-testing">📊 Statistical Significance Testing</h2>
 
-
-
-Store Type + Category combinations reveal Supermarket Type 3 as the strongest performer.
-
-
-
-**Regression Models Developed**
-
-
-
-**| No | Model               | MAE       | MSE       | RMSE  | R²   |**
-
-**|----|---------------------|-----------|-----------|-------|------|**
-
-**| 1  | Linear Regression   | 814.7922  | 1124457   | 1060  | 0.58 |**
-
-**| 2  | Ridge Regression    | 814.7892  | 1124459   | 1060  | 0.58 |**
-
-**| 3  | Lasso Regression    | 814.6024  | 1124205   | 1060  | 0.58 |**
-
-**| 4  | Decision Tree       | 1034.946  | 2145619   | 1465  | 0.20 |**
-
-**| 5  | Random Forest       | 763.419   | 1124745   | 1061  | 0.58 |**
-
-**| 6  | Gradient Boosting   | 743.3383  | 1025696   | 1013  | 0.62 |**
-
-**| 7  | XGBoost             | 796.2774  | 1222839   | 1106  | 0.55 |**
-
-**| 8  | KNN Regressor       | 1011.568  | 1748886   | 1322  | 0.35 |**
-
-
-
-**Statistical Significance Testing**
-
-
-
-Paired t‑tests were performed to compare prediction errors:
-
-
+Paired t‑tests:
 
 GB vs RF → p = 0.281
 
-
-
 GB vs Lasso → p = 0.763
-
-
 
 RF vs Lasso → p = 0.580
 
+All p‑values > 0.05 → no significant difference.
+Gradient Boosting chosen based on metrics.
 
+<h2 id="web-analytics-insights">🌐 Web Analytics Insights (GA4)</h2>
 
-All p‑values > 0.05 → no statistically significant difference.
+Lifestyle category performs best
 
-However, Gradient Boosting was still chosen based on superior evaluation metrics.
+“Not set” category → tagging issue
 
+Checkout drop‑offs at shipping & payment
 
+Desktop converts best; mobile has lower purchases
 
-**Web Analytics (GA4 Demo E‑commerce)**
+Some landing pages have high views but low conversions
 
+Sales increase during promotions
 
+<h2 id="comparative-analysis">🔗 Comparative Insights (Retail vs Web Analytics)</h2>
 
-**Key Insights**
-
-
-
-Category Performance: “Lifestyle” performs well; “not set” indicates tagging issues.
-
-
-
-Item Performance: Top items generate strong revenue; low performers need visibility boosts.
-
-
-
-E‑commerce Funnel: Major drop‑offs at shipping and payment stages.
-
-
-
-Device Performance: Desktop converts best; mobile has high sessions but lower purchases.
-
-
-
-Landing Page Performance: Some pages have high views but low conversions → UX issues.
-
-
-
-Sales Trend Over Time: Sales increase during promotions and fast-loading periods.
-
-
-
-**Comparative Insights (Retail vs Web Analytics)**
-
-
-
-| Insight Area                | Retail Dataset Findings (Parts 1 \& 2)                                      | Web Analytics Findings (GA4)                                                                 | Sales Strategy Recommendations                                                                                 |
-
-|-----------------------------|-------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------|
-
-| Category Performance        | Household, Fruits \& Vegetables, and Dairy categories generate highest sales. | “Lifestyle” and top-selling branded items generate highest revenue; “not set” indicates tagging issues. | Promote high-performing categories, fix GA4 tagging, improve visibility for low-performing categories.        |
-
-| Product Visibility          | Visibility has weak correlation; store size and layout strongly influence sales. | Landing pages with strong visibility convert better; low-visibility pages show high views but low purchases. | Improve product placement online/offline; redesign low-conversion landing pages with clearer product info.     |
-
-| Customer Behaviour \& Dropoffs | Medium-sized stores perform best; poor layout reduces sales.                 | Checkout funnel shows drop-offs at shipping and payment stages; mobile users drop off more.     | Simplify checkout forms, improve mobile UX, provide clear shipping info and multiple payment options.          |
-
-| Device / Store Type Performance | “Supermarket Type 3” stores perform best; Grocery Stores perform lowest.     | Desktop users convert more; mobile users generate more sessions but fewer purchases.            | Optimise mobile UX; apply successful store layout principles to website navigation and product discoverability. |
-
-| Item-Level Performance      | High-value items generate strong revenue; low-value items vary in demand.     | Top items generate high revenue; lower items need visibility or promotional support.            | Run targeted promotions, improve visibility for low-revenue items, refine inventory planning using GA4 data.   |
-
-| Sales Trends Over Time      | Sales vary
-
-
-
-**Deliverables**
-
-
+| Insight Area                | Retail Findings                                      | Web Analytics Findings                                                                 | Recommendations                                                                                 |
+|-----------------------------|-------------------------------------------------------|------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------|
+| Category Performance        | Household, Fruits & Vegetables, Dairy highest sales   | Lifestyle highest; “not set” indicates tagging issues                                    | Promote high performers; fix tagging; improve visibility                                       |
+| Product Visibility          | Weak correlation; layout influences sales             | High-visibility landing pages convert better                                             | Improve placement; redesign low-conversion pages                                               |
+| Customer Behaviour          | Medium stores perform best                            | Drop-offs at shipping & payment; mobile users drop more                                  | Simplify checkout; improve mobile UX                                                           |
+| Device / Store Type         | Supermarket Type 3 best; Grocery lowest               | Desktop converts best; mobile has more sessions but fewer purchases                      | Optimise mobile UX; improve navigation                                                         |
+| Item-Level Performance      | High-value items strong; low-value vary               | Top items strong; low performers need visibility                                         | Targeted promotions; refine inventory planning                                                 |
+| Sales Trends Over Time      | Varies by category & store type                       | Sales increase during promotions & fast-loading periods                                  | Align promotions; ensure fast page loading                                                     |
+<h2 id="deliverables">📎 Deliverables</h2>
 
 Full analytical report (PDF + DOCX)
 
+Jupyter notebooks
 
+Visualizations
 
-Jupyter notebooks (EDA + ML + GA4 analysis)
+Final sales predictions
 
+<h2 id="business-impact">🎯 Business Impact</h2>
 
+Improved product visibility
 
-Visualizations (PNG/JPEG)
+Better store layout & UX
 
+Enhanced category strategy
 
+Reduced checkout drop-offs
 
-Final sales predictions (Excel)
+Stronger promotional planning
 
+Accurate sales forecasting
 
+<h2 id="tools--technologies">🛠️ Tools & Technologies</h2>
 
-**Business Impact**
-
-
-
-This project provides actionable insights for:
-
-
-
-Improving product visibility
-
-
-
-Optimising store layout and website UX
-
-
-
-Enhancing category strategy
-
-
-
-Reducing checkout drop-offs
-
-
-
-Planning promotions based on customer behaviour
-
-
-
-Selecting the best ML model for sales forecasting
-
-
-
-**Tools \& Technologies**
-
-
-
-Python (pandas, numpy, seaborn, matplotlib, sklearn)
-
-
+Python (pandas, numpy, seaborn, sklearn)
 
 Jupyter Notebook
 
-
-
 Excel
-
-
 
 Tableau
 
+Google Analytics 4
 
-
-Google Analytics 4 (Demo E‑commerce Account)
-
-
-
-**Author**
-
-
+<h2 id="author">👤 Author</h2>
 
 Savitri Hegde  
-
 Master of Information Technology
-
 Data Analysis • Machine Learning • Web Analytics
+
 
